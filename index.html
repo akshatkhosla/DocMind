@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DocMind — Document Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <!-- ── Sidebar ─────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="2" width="18" height="24" rx="2" fill="currentColor" opacity="0.15"/>
+            <rect x="8" y="2" width="18" height="24" rx="2" fill="currentColor" opacity="0.3"/>
+            <rect x="12" y="2" width="18" height="24" rx="2" fill="currentColor"/>
+            <path d="M17 9h7M17 14h7M17 19h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">DocMind</span>
+      </div>
+      <p class="logo-sub">Document Intelligence</p>
+    </div>
+
+    <!-- Upload area -->
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 12l-4-4m0 0l-4 4m4-4v12"/>
+        </svg>
+      </div>
+      <p class="upload-label">Drop a file or <label for="fileInput" class="upload-link">browse</label></p>
+      <p class="upload-hint">PDF · DOCX · TXT · MD — up to 20MB</p>
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" style="display:none"/>
+    </div>
+
+    <!-- Upload progress -->
+    <div class="upload-status" id="uploadStatus" style="display:none">
+      <div class="upload-progress-bar"><div id="uploadProgressFill"></div></div>
+      <p id="uploadStatusText">Uploading…</p>
+    </div>
+
+    <!-- Document list -->
+    <div class="doc-section">
+      <div class="doc-section-header">
+        <span>Your Documents</span>
+        <button class="refresh-btn" id="refreshDocs" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="doc-list" id="docList">
+        <li class="doc-empty">No documents yet</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ── Main Chat ──────────────────────────────────── -->
+  <main class="chat-area">
+    <div class="chat-header">
+      <div class="chat-title">
+        <h1>Ask your documents</h1>
+        <span class="chat-subtitle" id="chatSubtitle">Upload a document to get started</span>
+      </div>
+      <button class="clear-btn" id="clearChat">Clear chat</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <div class="welcome-card">
+        <h2>Welcome to DocMind</h2>
+        <p>Upload your documents in the sidebar, then ask anything about them. The AI agent will search, retrieve, and synthesise answers from your files.</p>
+        <div class="example-prompts">
+          <button class="example-btn" data-prompt="Summarise all my documents">Summarise all documents</button>
+          <button class="example-btn" data-prompt="What are the key findings?">Key findings</button>
+          <button class="example-btn" data-prompt="List the main topics covered">Main topics</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="messageInput"
+          placeholder="Ask anything about your documents…"
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">DocMind uses RAG + Claude tool use to ground answers in your documents.</p>
+    </div>
+  </main>
+
+  <!-- Tool call toast -->
+  <div class="tool-toast" id="toolToast">
+    <div class="tool-toast-inner">
+      <div class="tool-spinner"></div>
+      <span id="toolToastText">Searching documents…</span>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
