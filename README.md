@@ -1,6 +1,13 @@
 # DocMind — Document Q&A with RAG + LLM Agents
 
-A full-stack document intelligence app: upload PDFs, ask questions, get grounded answers powered by Retrieval-Augmented Generation and Claude tool use.
+DocMind is a local-first document intelligence web app for teams and individuals who want to get fast, fact-backed answers from their own files. It combines:
+
+- Document ingestion (PDF/DOCX/TXT) and chunked embedding
+- A local ChromaDB vector store for persistent semantic search
+- A scaffolded RAG agent that can use tool calls and chain reasoning with LLM support
+- A streaming chat frontend (SSE) for interactive answer construction
+
+It currently supports Google Gemini / Anthropic Claude-style tool usage via the `agent/` layer and is built with Flask (Python) + vanilla JS frontend.
 
 ---
 
