@@ -86,6 +86,9 @@ python app.py
 # Open http://localhost:5000
 ```
 
+## Demo video
+https://github.com/user-attachments/assets/7152a8dc-e7cb-4b19-b93d-f4f9dbbd5b02
+
 ---
 
 ## Deep-dive: How RAG Works
