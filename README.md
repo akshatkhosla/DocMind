@@ -26,21 +26,21 @@ It currently supports Google Gemini / Anthropic Claude-style tool usage via the 
 │  /api/chat    →  run_agent()  →  SSE stream                      │
 └────────────┬──────────────────────────────┬──────────────────────┘
              │                              │
-┌────────────▼──────────────┐  ┌───────────▼───────────────────────┐
-│      RAG PIPELINE         │  │        AGENT LOOP                 │
-│   agent/rag.py            │  │     agent/agent.py                │
-│                           │  │                                   │
-│  ingest_document()        │  │  1. Send msg + history to Claude  │
-│   ├─ extract text         │  │  2. If tool_use block:            │
-│   ├─ chunk with overlap   │  │     → execute_tool()              │
-│   ├─ embed (MiniLM)       │  │     → send tool_result back       │
-│   └─ upsert ChromaDB      │  │  3. Repeat until end_turn         │
-│                           │  │  4. Stream final text via SSE     │
-│  retrieve_chunks()        │  │                                   │
-│   ├─ embed query          │  │  Tools available to Claude:       │
-│   └─ cosine ANN search    │  │   • search_documents              │
-│                           │  │   • list_documents                │
-└────────────┬──────────────┘  │   • summarise_document            │
+┌────────────▼──────────────┐   ┌───────────▼───────────────────────┐
+│      RAG PIPELINE         │   │        AGENT LOOP                 │
+│   agent/rag.py            │   │     agent/agent.py                │
+│                           │   │                                   │
+│  ingest_document()        │   │  1. Send msg + history to Claude  │
+│   ├─ extract text         │   │  2. If tool_use block:            │
+│   ├─ chunk with overlap   │   │     → execute_tool()              │
+│   ├─ embed (MiniLM)       │   │     → send tool_result back       │
+│   └─ upsert ChromaDB      │   │  3. Repeat until end_turn         │
+│                           │   │  4. Stream final text via SSE     │
+│  retrieve_chunks()        │   │                                   │
+│   ├─ embed query          │   │  Tools available to Claude:       │
+│   └─ cosine ANN search    │   │   • search_documents              │
+│                           │   │   • list_documents                │
+└────────────┬──────────────┘   │   • summarise_document            │
              │                  └───────────────────────────────────┘
 ┌────────────▼──────────────┐
 │   ChromaDB (local)        │
